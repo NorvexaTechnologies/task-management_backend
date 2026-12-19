@@ -79,6 +79,10 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
     setHeaders: (res, filePath) => {
         if (filePath.endsWith('.webm')) {
             res.setHeader('Content-Type', 'audio/webm');
+        } else if (filePath.endsWith('.m4a') || filePath.endsWith('.mp4')) {
+            res.setHeader('Content-Type', 'audio/mp4');
+        } else if (filePath.endsWith('.aac')) {
+            res.setHeader('Content-Type', 'audio/aac');
         } else if (filePath.endsWith('.ogg')) {
             res.setHeader('Content-Type', 'audio/ogg');
         } else if (filePath.endsWith('.mp3')) {

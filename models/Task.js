@@ -59,6 +59,7 @@ const taskSchema = new mongoose.Schema(
         progressUpdates: [{
             photos: [String],
             voiceNote: String,
+            voiceNotes: [String],
             documents: [{
                 fileName: String,
                 filePath: String,

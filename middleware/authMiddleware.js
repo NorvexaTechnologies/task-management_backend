@@ -45,6 +45,13 @@ export const protect = async (req, res, next) => {
             // Verify token
             const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+            if (decoded.role !== 'admin') {
+                return res.status(403).json({
+                    success: false,
+                    message: 'Access denied. Admin role required.',
+                });
+            }
+
             // Attach admin to request (excluding password)
             req.admin = await Admin.findById(decoded.id).select('-password');
 

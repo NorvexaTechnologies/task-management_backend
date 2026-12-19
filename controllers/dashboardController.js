@@ -8,6 +8,7 @@ import Manager from '../models/Manager.js';
 import Project from '../models/Project.js';
 import Task from '../models/Task.js';
 import ServiceRequest from '../models/ServiceRequest.js';
+import Team from '../models/Team.js';
 
 /**
  * @desc    Get admin dashboard statistics
@@ -20,6 +21,10 @@ export const getAdminDashboardStats = async (req, res) => {
         const totalEmployees = await Employee.countDocuments();
         const totalManagers = await Manager.countDocuments();
         const totalProjects = await Project.countDocuments();
+        const totalTeams = await Team.countDocuments();
+        const pendingServiceRequestsCount = await ServiceRequest.countDocuments({
+            status: 'Pending'
+        });
 
         // Get recent service requests (last 10)
         const recentServiceRequests = await ServiceRequest.find()
@@ -33,6 +38,8 @@ export const getAdminDashboardStats = async (req, res) => {
                 totalEmployees,
                 totalManagers,
                 totalProjects,
+                totalTeams,
+                pendingServiceRequestsCount,
             },
             recentServiceRequests,
         });

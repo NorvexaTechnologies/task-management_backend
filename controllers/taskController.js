@@ -47,7 +47,7 @@ export const uploadTaskPhotos = multer({
     fileFilter: (req, file, cb) => {
         console.log(`[Multer Filter] Checking file:`, file.originalname, file.mimetype);
         const imageTypes = /jpeg|jpg|png|webp/;
-        const audioTypes = /webm|wav|mpeg|mp3|ogg/;
+        const audioTypes = /m4a|mp4|aac|webm|wav|mpeg|mp3|ogg/;
         const docTypes = /pdf|doc|docx|xls|xlsx|vnd\.openxmlformats|vnd\.ms-excel|msword/;
 
         const ext = path.extname(file.originalname).toLowerCase();
@@ -666,7 +666,7 @@ export const updateTaskProgress = async (req, res) => {
         console.log(`[TaskUpdate] Notes:`, req.body.notes);
 
         const photos = [];
-        let voiceNote = null;
+        const voiceNotes = [];
         const documents = [];
 
         if (req.files && Array.isArray(req.files)) {
@@ -675,7 +675,7 @@ export const updateTaskProgress = async (req, res) => {
                 if (file.mimetype.startsWith('image/')) {
                     photos.push(filePath);
                 } else if (file.mimetype.startsWith('audio/')) {
-                    voiceNote = filePath;
+                    voiceNotes.push(filePath);
                 } else {
                     // PDF, Word, Excel documents
                     documents.push({
@@ -691,7 +691,8 @@ export const updateTaskProgress = async (req, res) => {
 
         task.progressUpdates.push({
             photos,
-            voiceNote,
+            voiceNote: voiceNotes[0] || null,
+            voiceNotes,
             documents,
             notes,
             submittedAt: new Date(),
