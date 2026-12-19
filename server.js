@@ -4,9 +4,9 @@
  * Production-ready for Render deployment
  */
 
+import './config/loadEnv.js';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import connectDB from './config/db.js';
 import adminAuthRoutes from './routes/adminAuthRoutes.js';
 import managerRoutes from './routes/managerRoutes.js';
@@ -27,9 +27,6 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-// Load environment variables
-dotenv.config();
 
 // Initialize Express app
 const app = express();
