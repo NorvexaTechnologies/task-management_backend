@@ -3,16 +3,19 @@ import Attendance from '../models/Attendance.js';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import { fileURLToPath } from 'url';
 import Team from '../models/Team.js';
 import Employee from '../models/Employee.js';
 import Manager from '../models/Manager.js';
 import { NOTIFICATION_TYPES } from '../utils/constants.js';
 import { createNotification } from './notificationController.js';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 // Configure storage for attendance photos
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        const dir = 'uploads/attendance';
+        const dir = path.join(__dirname, '..', 'uploads', 'attendance');
         if (!fs.existsSync(dir)) {
             fs.mkdirSync(dir, { recursive: true });
         }
