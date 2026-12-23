@@ -8,8 +8,10 @@ import {
     getAdminDashboardStats,
     getManagerDashboardStats,
     getEmployeeDashboardStats,
+    streamAdminDashboardEvents,
+    streamDashboardEvents,
 } from '../controllers/dashboardController.js';
-import { protect, protectManager, protectEmployee } from '../middleware/authMiddleware.js';
+import { protect, protectAny, protectManager, protectEmployee } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
@@ -19,6 +21,8 @@ const router = express.Router();
  * @access  Private (Admin only)
  */
 router.get('/admin', protect, getAdminDashboardStats);
+router.get('/admin/events', protect, streamAdminDashboardEvents);
+router.get('/events', protectAny, streamDashboardEvents);
 
 /**
  * @route   GET /api/dashboard/manager

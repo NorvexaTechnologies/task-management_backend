@@ -9,6 +9,41 @@ import Project from '../models/Project.js';
 import Task from '../models/Task.js';
 import ServiceRequest from '../models/ServiceRequest.js';
 import Team from '../models/Team.js';
+import { addAdminDashboardClient } from '../services/dashboardEvents.js';
+
+export const streamAdminDashboardEvents = (req, res) => {
+    res.status(200);
+    res.set({
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache, no-transform',
+        Connection: 'keep-alive',
+        'X-Accel-Buffering': 'no',
+    });
+    res.flushHeaders?.();
+    res.write('event: connected\ndata: {}\n\n');
+    addAdminDashboardClient(res);
+    const heartbeat = setInterval(() => {
+        if (!res.destroyed && !res.writableEnded) res.write(': keep-alive\n\n');
+    }, 25000);
+    res.on('close', () => clearInterval(heartbeat));
+};
+
+export const streamDashboardEvents = (req, res) => {
+    res.status(200);
+    res.set({
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache, no-transform',
+        Connection: 'keep-alive',
+        'X-Accel-Buffering': 'no',
+    });
+    res.flushHeaders?.();
+    res.write('event: connected\ndata: {}\n\n');
+    addAdminDashboardClient(res);
+    const heartbeat = setInterval(() => {
+        if (!res.destroyed && !res.writableEnded) res.write(': keep-alive\n\n');
+    }, 25000);
+    res.on('close', () => clearInterval(heartbeat));
+};
 
 /**
  * @desc    Get admin dashboard statistics

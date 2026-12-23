@@ -118,6 +118,16 @@ export const createTask = catchAsync(async (req, res, next) => {
         return next(new AppError('Assigned employee is required', 400));
     }
 
+    if (deadline) {
+        const parsedDeadline = new Date(deadline);
+        if (Number.isNaN(parsedDeadline.getTime())) {
+            return next(new AppError('Invalid task deadline', 400));
+        }
+        if (parsedDeadline.getTime() <= Date.now()) {
+            return next(new AppError('Task deadline must be in the future', 400));
+        }
+    }
+
     // Validate ObjectId formats
     if (!mongoose.Types.ObjectId.isValid(assignedEmployee)) {
         return next(new AppError('Invalid employee ID format', 400));

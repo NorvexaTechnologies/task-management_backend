@@ -24,6 +24,7 @@ import taskExtensionRoutes from './routes/taskExtensionRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { notifyAdminDashboardChanged } from './services/dashboardEvents.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -73,6 +74,18 @@ app.use(express.json());
 
 // Parse URL-encoded request bodies
 app.use(express.urlencoded({ extended: true }));
+
+// Broadcast an invalidation after successful writes so connected clients can
+// reload dashboard counts and status lists.
+app.use((req, res, next) => {
+    if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) return next();
+    res.once('finish', () => {
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+            notifyAdminDashboardChanged();
+        }
+    });
+    next();
+});
 
 // Serve static files from uploads directory with proper MIME types for audio/video
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
